@@ -21,7 +21,7 @@ read -p "번호를 입력해 주세요: " choice
 case $choice in
   1)
     echo -e "\n${BLUE}🐳 Docker Compose를 시작합니다... 잠시만 기다려 주세요! ♪${NC}"
-    docker-compose up --build
+    docker compose up --build
     ;;
   2)
     echo -e "\n${YELLOW}💻 로컬 실행 모드를 준비합니다!${NC}"
