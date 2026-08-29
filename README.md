@@ -97,9 +97,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # 서버 시작 (기본 SQLite DB 자동 초기화)
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8080
 ```
-- Swagger API 문서: `http://localhost:8000/docs`
+- Swagger API 문서: `http://localhost:8080/docs`
 
 ### 4.2 프론트엔드 실행
 ```bash
@@ -117,7 +117,7 @@ npm run dev
 docker-compose up --build
 ```
 - 웹 대시보드: `http://localhost:3000`
-- 백엔드 API: `http://localhost:8000`
+- 백엔드 API: `http://localhost:8080`
 
 ---
 
