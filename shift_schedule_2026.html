@@ -2,8 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>4조 3교대 6근 2휴 연간 근무표</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026년 4조 3교대 6근 2휴 연간 근무표</title>
 <style>
+  * {
+    box-sizing: border-box;
+  }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "맑은 고딕", sans-serif;
     background-color: #f4f6f9;
@@ -15,16 +19,19 @@
     max-width: 1400px;
     margin: 0 auto;
   }
-  h1 {
+  .header-area {
     text-align: center;
+    margin-bottom: 24px;
+  }
+  h1 {
     color: #1e293b;
-    margin-bottom: 8px;
+    margin: 0 0 8px 0;
+    font-size: 26px;
   }
   .subtitle {
-    text-align: center;
     color: #64748b;
     font-size: 14px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
   .legend {
     display: flex;
@@ -50,6 +57,57 @@
     font-weight: bold;
     font-size: 12px;
   }
+
+  /* Stats Section */
+  .stats-wrapper {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    margin-bottom: 30px;
+    padding: 16px 20px 20px 20px;
+    overflow-x: auto;
+  }
+  .stats-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stats-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: #2563eb;
+    border-radius: 2px;
+  }
+  table.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 13px;
+  }
+  table.stats-table th, table.stats-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+  }
+  table.stats-table th {
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  table.stats-table td {
+    background-color: #ffffff;
+  }
+  table.stats-table td.team-name {
+    font-weight: bold;
+    background-color: #f8fafc;
+  }
+
+  /* Month Grid */
   .month-grid-wrapper {
     background: #ffffff;
     border-radius: 10px;
@@ -144,2577 +202,263 @@
     background-color: #fafafa;
     border-color: #f1f5f9;
   }
+
+  @media print {
+    body {
+      background-color: #fff;
+      padding: 0;
+    }
+    .month-grid-wrapper, .stats-wrapper {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      page-break-inside: avoid;
+    }
+  }
 </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>4조 3교대 (6근 2휴) 연간 근무표</h1>
-  <div class="subtitle">기준: 1월 1일 (1조 주간 1일차) | 24일 주기 순환 매트릭스</div>
+  <div class="header-area">
+    <h1>2026년 4조 3교대 (6근 2휴) 연간 근무표</h1>
+    <div class="subtitle">기준: 2026년 1월 1일 (1조 주간 1일차) | 24일 주기 순환 매트릭스</div>
 
-  <div class="legend">
-    <div class="legend-item"><span class="legend-badge shift-A">A</span> 주간 (Day 07:00 ~ 15:00)</div>
-    <div class="legend-item"><span class="legend-badge shift-B">B</span> 야간/오후 (Swing 15:00 ~ 23:00)</div>
-    <div class="legend-item"><span class="legend-badge shift-C">C</span> 새벽/심야 (Night 23:00 ~ 07:00)</div>
-    <div class="legend-item"><span class="legend-badge shift-휴">휴</span> 휴무 (Off)</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-badge shift-A">A</span> 주간 (Day 07:00 ~ 15:00)</div>
+      <div class="legend-item"><span class="legend-badge shift-B">B</span> 야간/오후 (Swing 15:00 ~ 23:00)</div>
+      <div class="legend-item"><span class="legend-badge shift-C">C</span> 새벽/심야 (Night 23:00 ~ 07:00)</div>
+      <div class="legend-item"><span class="legend-badge shift-휴">휴</span> 휴무 (Off)</div>
+    </div>
   </div>
 
+  <!-- Annual Statistics -->
+  <div class="stats-wrapper">
+    <div class="stats-title">2026년 조별 연간 근무 통계 요약</div>
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>조 구분</th>
+          <th>총 일수</th>
+          <th>주간(A) 일수</th>
+          <th>야간(B) 일수</th>
+          <th>새벽(C) 일수</th>
+          <th>휴무(휴) 일수</th>
+          <th>총 근무일수</th>
+          <th>총 근무시간(h)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="team-name">1조</td>
+          <td>365일</td>
+          <td>95일</td>
+          <td>90일</td>
+          <td>90일</td>
+          <td>90일</td>
+          <td><strong>275일</strong></td>
+          <td><strong>2200h</strong></td>
+        </tr>
+        <tr>
+          <td class="team-name">2조</td>
+          <td>365일</td>
+          <td>90일</td>
+          <td>95일</td>
+          <td>90일</td>
+          <td>90일</td>
+          <td><strong>275일</strong></td>
+          <td><strong>2200h</strong></td>
+        </tr>
+        <tr>
+          <td class="team-name">3조</td>
+          <td>365일</td>
+          <td>90일</td>
+          <td>90일</td>
+          <td>95일</td>
+          <td>90일</td>
+          <td><strong>275일</strong></td>
+          <td><strong>2200h</strong></td>
+        </tr>
+        <tr>
+          <td class="team-name">4조</td>
+          <td>365일</td>
+          <td>93일</td>
+          <td>90일</td>
+          <td>90일</td>
+          <td>92일</td>
+          <td><strong>273일</strong></td>
+          <td><strong>2184h</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
   <div class="month-grid-wrapper">
     <div class="month-title">1월 (31일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class="">2일</th>
-          <th class=" sat">3일</th>
-          <th class=" sun">4일</th>
-          <th class="">5일</th>
-          <th class="">6일</th>
-          <th class="">7일</th>
-          <th class="">8일</th>
-          <th class="">9일</th>
-          <th class=" sat">10일</th>
-          <th class=" sun">11일</th>
-          <th class="">12일</th>
-          <th class="">13일</th>
-          <th class="">14일</th>
-          <th class="">15일</th>
-          <th class="">16일</th>
-          <th class=" sat">17일</th>
-          <th class=" sun">18일</th>
-          <th class="">19일</th>
-          <th class="">20일</th>
-          <th class="">21일</th>
-          <th class="">22일</th>
-          <th class="">23일</th>
-          <th class=" sat">24일</th>
-          <th class=" sun">25일</th>
-          <th class="">26일</th>
-          <th class="">27일</th>
-          <th class="">28일</th>
-          <th class="">29일</th>
-          <th class="">30일</th>
-          <th class=" sat">31일</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class="">2일</th><th class=" sat">3일</th><th class=" sun">4일</th><th class="">5일</th><th class="">6일</th><th class="">7일</th><th class="">8일</th><th class="">9일</th><th class=" sat">10일</th><th class=" sun">11일</th><th class="">12일</th><th class="">13일</th><th class="">14일</th><th class="">15일</th><th class="">16일</th><th class=" sat">17일</th><th class=" sun">18일</th><th class="">19일</th><th class="">20일</th><th class="">21일</th><th class="">22일</th><th class="">23일</th><th class=" sat">24일</th><th class=" sun">25일</th><th class="">26일</th><th class="">27일</th><th class="">28일</th><th class="">29일</th><th class="">30일</th><th class=" sat">31일</th>
         </tr>
-        <tr>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
+        <tr><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">2조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">3조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">4조</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">2월 (28일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class=" sun">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class="">4일</th>
-          <th class="">5일</th>
-          <th class="">6일</th>
-          <th class=" sat">7일</th>
-          <th class=" sun">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class="">11일</th>
-          <th class="">12일</th>
-          <th class="">13일</th>
-          <th class=" sat">14일</th>
-          <th class=" sun">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class="">18일</th>
-          <th class="">19일</th>
-          <th class="">20일</th>
-          <th class=" sat">21일</th>
-          <th class=" sun">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class="">25일</th>
-          <th class="">26일</th>
-          <th class="">27일</th>
-          <th class=" sat">28일</th>
-          <th class="empty-cell">-</th>
-          <th class="empty-cell">-</th>
-          <th class="empty-cell">-</th>
+          <th rowspan="2" class="col-team">구분</th><th class=" sun">1일</th><th class="">2일</th><th class="">3일</th><th class="">4일</th><th class="">5일</th><th class="">6일</th><th class=" sat">7일</th><th class=" sun">8일</th><th class="">9일</th><th class="">10일</th><th class="">11일</th><th class="">12일</th><th class="">13일</th><th class=" sat">14일</th><th class=" sun">15일</th><th class="">16일</th><th class="">17일</th><th class="">18일</th><th class="">19일</th><th class="">20일</th><th class=" sat">21일</th><th class=" sun">22일</th><th class="">23일</th><th class="">24일</th><th class="">25일</th><th class="">26일</th><th class="">27일</th><th class=" sat">28일</th>
         </tr>
-        <tr>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class="empty-cell">-</th>
-          <th class="empty-cell">-</th>
-          <th class="empty-cell">-</th>
+        <tr><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-          <td class="empty-cell"></td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr><tr><td class="cell-team">2조</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr><tr><td class="cell-team">3조</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr><tr><td class="cell-team">4조</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">3월 (31일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class=" sun">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class="">4일</th>
-          <th class="">5일</th>
-          <th class="">6일</th>
-          <th class=" sat">7일</th>
-          <th class=" sun">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class="">11일</th>
-          <th class="">12일</th>
-          <th class="">13일</th>
-          <th class=" sat">14일</th>
-          <th class=" sun">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class="">18일</th>
-          <th class="">19일</th>
-          <th class="">20일</th>
-          <th class=" sat">21일</th>
-          <th class=" sun">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class="">25일</th>
-          <th class="">26일</th>
-          <th class="">27일</th>
-          <th class=" sat">28일</th>
-          <th class=" sun">29일</th>
-          <th class="">30일</th>
-          <th class="">31일</th>
+          <th rowspan="2" class="col-team">구분</th><th class=" sun">1일</th><th class="">2일</th><th class="">3일</th><th class="">4일</th><th class="">5일</th><th class="">6일</th><th class=" sat">7일</th><th class=" sun">8일</th><th class="">9일</th><th class="">10일</th><th class="">11일</th><th class="">12일</th><th class="">13일</th><th class=" sat">14일</th><th class=" sun">15일</th><th class="">16일</th><th class="">17일</th><th class="">18일</th><th class="">19일</th><th class="">20일</th><th class=" sat">21일</th><th class=" sun">22일</th><th class="">23일</th><th class="">24일</th><th class="">25일</th><th class="">26일</th><th class="">27일</th><th class=" sat">28일</th><th class=" sun">29일</th><th class="">30일</th><th class="">31일</th>
         </tr>
-        <tr>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
+        <tr><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td></tr><tr><td class="cell-team">2조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td></tr><tr><td class="cell-team">3조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td></tr><tr><td class="cell-team">4조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">4월 (30일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class=" sat">4일</th>
-          <th class=" sun">5일</th>
-          <th class="">6일</th>
-          <th class="">7일</th>
-          <th class="">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class=" sat">11일</th>
-          <th class=" sun">12일</th>
-          <th class="">13일</th>
-          <th class="">14일</th>
-          <th class="">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class=" sat">18일</th>
-          <th class=" sun">19일</th>
-          <th class="">20일</th>
-          <th class="">21일</th>
-          <th class="">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class=" sat">25일</th>
-          <th class=" sun">26일</th>
-          <th class="">27일</th>
-          <th class="">28일</th>
-          <th class="">29일</th>
-          <th class="">30일</th>
-          <th class="empty-cell">-</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class="">2일</th><th class="">3일</th><th class=" sat">4일</th><th class=" sun">5일</th><th class="">6일</th><th class="">7일</th><th class="">8일</th><th class="">9일</th><th class="">10일</th><th class=" sat">11일</th><th class=" sun">12일</th><th class="">13일</th><th class="">14일</th><th class="">15일</th><th class="">16일</th><th class="">17일</th><th class=" sat">18일</th><th class=" sun">19일</th><th class="">20일</th><th class="">21일</th><th class="">22일</th><th class="">23일</th><th class="">24일</th><th class=" sat">25일</th><th class=" sun">26일</th><th class="">27일</th><th class="">28일</th><th class="">29일</th><th class="">30일</th>
         </tr>
-        <tr>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="empty-cell">-</th>
+        <tr><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="empty-cell"></td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">2조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">3조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">4조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">5월 (31일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class=" sat">2일</th>
-          <th class=" sun">3일</th>
-          <th class="">4일</th>
-          <th class="">5일</th>
-          <th class="">6일</th>
-          <th class="">7일</th>
-          <th class="">8일</th>
-          <th class=" sat">9일</th>
-          <th class=" sun">10일</th>
-          <th class="">11일</th>
-          <th class="">12일</th>
-          <th class="">13일</th>
-          <th class="">14일</th>
-          <th class="">15일</th>
-          <th class=" sat">16일</th>
-          <th class=" sun">17일</th>
-          <th class="">18일</th>
-          <th class="">19일</th>
-          <th class="">20일</th>
-          <th class="">21일</th>
-          <th class="">22일</th>
-          <th class=" sat">23일</th>
-          <th class=" sun">24일</th>
-          <th class="">25일</th>
-          <th class="">26일</th>
-          <th class="">27일</th>
-          <th class="">28일</th>
-          <th class="">29일</th>
-          <th class=" sat">30일</th>
-          <th class=" sun">31일</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class=" sat">2일</th><th class=" sun">3일</th><th class="">4일</th><th class="">5일</th><th class="">6일</th><th class="">7일</th><th class="">8일</th><th class=" sat">9일</th><th class=" sun">10일</th><th class="">11일</th><th class="">12일</th><th class="">13일</th><th class="">14일</th><th class="">15일</th><th class=" sat">16일</th><th class=" sun">17일</th><th class="">18일</th><th class="">19일</th><th class="">20일</th><th class="">21일</th><th class="">22일</th><th class=" sat">23일</th><th class=" sun">24일</th><th class="">25일</th><th class="">26일</th><th class="">27일</th><th class="">28일</th><th class="">29일</th><th class=" sat">30일</th><th class=" sun">31일</th>
         </tr>
-        <tr>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
+        <tr><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">2조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">3조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">4조</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">6월 (30일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class="">4일</th>
-          <th class="">5일</th>
-          <th class=" sat">6일</th>
-          <th class=" sun">7일</th>
-          <th class="">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class="">11일</th>
-          <th class="">12일</th>
-          <th class=" sat">13일</th>
-          <th class=" sun">14일</th>
-          <th class="">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class="">18일</th>
-          <th class="">19일</th>
-          <th class=" sat">20일</th>
-          <th class=" sun">21일</th>
-          <th class="">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class="">25일</th>
-          <th class="">26일</th>
-          <th class=" sat">27일</th>
-          <th class=" sun">28일</th>
-          <th class="">29일</th>
-          <th class="">30일</th>
-          <th class="empty-cell">-</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class="">2일</th><th class="">3일</th><th class="">4일</th><th class="">5일</th><th class=" sat">6일</th><th class=" sun">7일</th><th class="">8일</th><th class="">9일</th><th class="">10일</th><th class="">11일</th><th class="">12일</th><th class=" sat">13일</th><th class=" sun">14일</th><th class="">15일</th><th class="">16일</th><th class="">17일</th><th class="">18일</th><th class="">19일</th><th class=" sat">20일</th><th class=" sun">21일</th><th class="">22일</th><th class="">23일</th><th class="">24일</th><th class="">25일</th><th class="">26일</th><th class=" sat">27일</th><th class=" sun">28일</th><th class="">29일</th><th class="">30일</th>
         </tr>
-        <tr>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="empty-cell">-</th>
+        <tr><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="empty-cell"></td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr><tr><td class="cell-team">2조</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr><tr><td class="cell-team">3조</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr><tr><td class="cell-team">4조</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">7월 (31일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class=" sat">4일</th>
-          <th class=" sun">5일</th>
-          <th class="">6일</th>
-          <th class="">7일</th>
-          <th class="">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class=" sat">11일</th>
-          <th class=" sun">12일</th>
-          <th class="">13일</th>
-          <th class="">14일</th>
-          <th class="">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class=" sat">18일</th>
-          <th class=" sun">19일</th>
-          <th class="">20일</th>
-          <th class="">21일</th>
-          <th class="">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class=" sat">25일</th>
-          <th class=" sun">26일</th>
-          <th class="">27일</th>
-          <th class="">28일</th>
-          <th class="">29일</th>
-          <th class="">30일</th>
-          <th class="">31일</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class="">2일</th><th class="">3일</th><th class=" sat">4일</th><th class=" sun">5일</th><th class="">6일</th><th class="">7일</th><th class="">8일</th><th class="">9일</th><th class="">10일</th><th class=" sat">11일</th><th class=" sun">12일</th><th class="">13일</th><th class="">14일</th><th class="">15일</th><th class="">16일</th><th class="">17일</th><th class=" sat">18일</th><th class=" sun">19일</th><th class="">20일</th><th class="">21일</th><th class="">22일</th><th class="">23일</th><th class="">24일</th><th class=" sat">25일</th><th class=" sun">26일</th><th class="">27일</th><th class="">28일</th><th class="">29일</th><th class="">30일</th><th class="">31일</th>
         </tr>
-        <tr>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
+        <tr><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr><tr><td class="cell-team">2조</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr><tr><td class="cell-team">3조</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr><tr><td class="cell-team">4조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">8월 (31일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class=" sat">1일</th>
-          <th class=" sun">2일</th>
-          <th class="">3일</th>
-          <th class="">4일</th>
-          <th class="">5일</th>
-          <th class="">6일</th>
-          <th class="">7일</th>
-          <th class=" sat">8일</th>
-          <th class=" sun">9일</th>
-          <th class="">10일</th>
-          <th class="">11일</th>
-          <th class="">12일</th>
-          <th class="">13일</th>
-          <th class="">14일</th>
-          <th class=" sat">15일</th>
-          <th class=" sun">16일</th>
-          <th class="">17일</th>
-          <th class="">18일</th>
-          <th class="">19일</th>
-          <th class="">20일</th>
-          <th class="">21일</th>
-          <th class=" sat">22일</th>
-          <th class=" sun">23일</th>
-          <th class="">24일</th>
-          <th class="">25일</th>
-          <th class="">26일</th>
-          <th class="">27일</th>
-          <th class="">28일</th>
-          <th class=" sat">29일</th>
-          <th class=" sun">30일</th>
-          <th class="">31일</th>
+          <th rowspan="2" class="col-team">구분</th><th class=" sat">1일</th><th class=" sun">2일</th><th class="">3일</th><th class="">4일</th><th class="">5일</th><th class="">6일</th><th class="">7일</th><th class=" sat">8일</th><th class=" sun">9일</th><th class="">10일</th><th class="">11일</th><th class="">12일</th><th class="">13일</th><th class="">14일</th><th class=" sat">15일</th><th class=" sun">16일</th><th class="">17일</th><th class="">18일</th><th class="">19일</th><th class="">20일</th><th class="">21일</th><th class=" sat">22일</th><th class=" sun">23일</th><th class="">24일</th><th class="">25일</th><th class="">26일</th><th class="">27일</th><th class="">28일</th><th class=" sat">29일</th><th class=" sun">30일</th><th class="">31일</th>
         </tr>
-        <tr>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
+        <tr><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr><tr><td class="cell-team">2조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr><tr><td class="cell-team">3조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr><tr><td class="cell-team">4조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">9월 (30일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class="">4일</th>
-          <th class=" sat">5일</th>
-          <th class=" sun">6일</th>
-          <th class="">7일</th>
-          <th class="">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class="">11일</th>
-          <th class=" sat">12일</th>
-          <th class=" sun">13일</th>
-          <th class="">14일</th>
-          <th class="">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class="">18일</th>
-          <th class=" sat">19일</th>
-          <th class=" sun">20일</th>
-          <th class="">21일</th>
-          <th class="">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class="">25일</th>
-          <th class=" sat">26일</th>
-          <th class=" sun">27일</th>
-          <th class="">28일</th>
-          <th class="">29일</th>
-          <th class="">30일</th>
-          <th class="empty-cell">-</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class="">2일</th><th class="">3일</th><th class="">4일</th><th class=" sat">5일</th><th class=" sun">6일</th><th class="">7일</th><th class="">8일</th><th class="">9일</th><th class="">10일</th><th class="">11일</th><th class=" sat">12일</th><th class=" sun">13일</th><th class="">14일</th><th class="">15일</th><th class="">16일</th><th class="">17일</th><th class="">18일</th><th class=" sat">19일</th><th class=" sun">20일</th><th class="">21일</th><th class="">22일</th><th class="">23일</th><th class="">24일</th><th class="">25일</th><th class=" sat">26일</th><th class=" sun">27일</th><th class="">28일</th><th class="">29일</th><th class="">30일</th>
         </tr>
-        <tr>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="empty-cell">-</th>
+        <tr><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="empty-cell"></td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td></tr><tr><td class="cell-team">2조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td></tr><tr><td class="cell-team">3조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td></tr><tr><td class="cell-team">4조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">10월 (31일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class="">2일</th>
-          <th class=" sat">3일</th>
-          <th class=" sun">4일</th>
-          <th class="">5일</th>
-          <th class="">6일</th>
-          <th class="">7일</th>
-          <th class="">8일</th>
-          <th class="">9일</th>
-          <th class=" sat">10일</th>
-          <th class=" sun">11일</th>
-          <th class="">12일</th>
-          <th class="">13일</th>
-          <th class="">14일</th>
-          <th class="">15일</th>
-          <th class="">16일</th>
-          <th class=" sat">17일</th>
-          <th class=" sun">18일</th>
-          <th class="">19일</th>
-          <th class="">20일</th>
-          <th class="">21일</th>
-          <th class="">22일</th>
-          <th class="">23일</th>
-          <th class=" sat">24일</th>
-          <th class=" sun">25일</th>
-          <th class="">26일</th>
-          <th class="">27일</th>
-          <th class="">28일</th>
-          <th class="">29일</th>
-          <th class="">30일</th>
-          <th class=" sat">31일</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class="">2일</th><th class=" sat">3일</th><th class=" sun">4일</th><th class="">5일</th><th class="">6일</th><th class="">7일</th><th class="">8일</th><th class="">9일</th><th class=" sat">10일</th><th class=" sun">11일</th><th class="">12일</th><th class="">13일</th><th class="">14일</th><th class="">15일</th><th class="">16일</th><th class=" sat">17일</th><th class=" sun">18일</th><th class="">19일</th><th class="">20일</th><th class="">21일</th><th class="">22일</th><th class="">23일</th><th class=" sat">24일</th><th class=" sun">25일</th><th class="">26일</th><th class="">27일</th><th class="">28일</th><th class="">29일</th><th class="">30일</th><th class=" sat">31일</th>
         </tr>
-        <tr>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
+        <tr><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">2조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">3조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td></tr><tr><td class="cell-team">4조</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">11월 (30일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class=" sun">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class="">4일</th>
-          <th class="">5일</th>
-          <th class="">6일</th>
-          <th class=" sat">7일</th>
-          <th class=" sun">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class="">11일</th>
-          <th class="">12일</th>
-          <th class="">13일</th>
-          <th class=" sat">14일</th>
-          <th class=" sun">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class="">18일</th>
-          <th class="">19일</th>
-          <th class="">20일</th>
-          <th class=" sat">21일</th>
-          <th class=" sun">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class="">25일</th>
-          <th class="">26일</th>
-          <th class="">27일</th>
-          <th class=" sat">28일</th>
-          <th class=" sun">29일</th>
-          <th class="">30일</th>
-          <th class="empty-cell">-</th>
+          <th rowspan="2" class="col-team">구분</th><th class=" sun">1일</th><th class="">2일</th><th class="">3일</th><th class="">4일</th><th class="">5일</th><th class="">6일</th><th class=" sat">7일</th><th class=" sun">8일</th><th class="">9일</th><th class="">10일</th><th class="">11일</th><th class="">12일</th><th class="">13일</th><th class=" sat">14일</th><th class=" sun">15일</th><th class="">16일</th><th class="">17일</th><th class="">18일</th><th class="">19일</th><th class="">20일</th><th class=" sat">21일</th><th class=" sun">22일</th><th class="">23일</th><th class="">24일</th><th class="">25일</th><th class="">26일</th><th class="">27일</th><th class=" sat">28일</th><th class=" sun">29일</th><th class="">30일</th>
         </tr>
-        <tr>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="empty-cell">-</th>
+        <tr><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="empty-cell"></td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="empty-cell"></td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr><tr><td class="cell-team">2조</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr><tr><td class="cell-team">3조</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr><tr><td class="cell-team">4조</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr>
       </tbody>
     </table>
   </div>
-
   <div class="month-grid-wrapper">
     <div class="month-title">12월 (31일)</div>
     <table class="shift-table">
       <thead>
         <tr>
-          <th rowspan="2" class="col-team">구분</th>
-          <th class="">1일</th>
-          <th class="">2일</th>
-          <th class="">3일</th>
-          <th class="">4일</th>
-          <th class=" sat">5일</th>
-          <th class=" sun">6일</th>
-          <th class="">7일</th>
-          <th class="">8일</th>
-          <th class="">9일</th>
-          <th class="">10일</th>
-          <th class="">11일</th>
-          <th class=" sat">12일</th>
-          <th class=" sun">13일</th>
-          <th class="">14일</th>
-          <th class="">15일</th>
-          <th class="">16일</th>
-          <th class="">17일</th>
-          <th class="">18일</th>
-          <th class=" sat">19일</th>
-          <th class=" sun">20일</th>
-          <th class="">21일</th>
-          <th class="">22일</th>
-          <th class="">23일</th>
-          <th class="">24일</th>
-          <th class="">25일</th>
-          <th class=" sat">26일</th>
-          <th class=" sun">27일</th>
-          <th class="">28일</th>
-          <th class="">29일</th>
-          <th class="">30일</th>
-          <th class="">31일</th>
+          <th rowspan="2" class="col-team">구분</th><th class="">1일</th><th class="">2일</th><th class="">3일</th><th class="">4일</th><th class=" sat">5일</th><th class=" sun">6일</th><th class="">7일</th><th class="">8일</th><th class="">9일</th><th class="">10일</th><th class="">11일</th><th class=" sat">12일</th><th class=" sun">13일</th><th class="">14일</th><th class="">15일</th><th class="">16일</th><th class="">17일</th><th class="">18일</th><th class=" sat">19일</th><th class=" sun">20일</th><th class="">21일</th><th class="">22일</th><th class="">23일</th><th class="">24일</th><th class="">25일</th><th class=" sat">26일</th><th class=" sun">27일</th><th class="">28일</th><th class="">29일</th><th class="">30일</th><th class="">31일</th>
         </tr>
-        <tr>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
-          <th class="">금</th>
-          <th class=" sat">토</th>
-          <th class=" sun">일</th>
-          <th class="">월</th>
-          <th class="">화</th>
-          <th class="">수</th>
-          <th class="">목</th>
+        <tr><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th><th class="">금</th><th class=" sat">토</th><th class=" sun">일</th><th class="">월</th><th class="">화</th><th class="">수</th><th class="">목</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="cell-team">1조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-        </tr>
-        <tr>
-          <td class="cell-team">2조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-        </tr>
-        <tr>
-          <td class="cell-team">3조</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-        </tr>
-        <tr>
-          <td class="cell-team">4조</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-B">B</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-C">C</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-휴">휴</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-          <td class="shift-A">A</td>
-        </tr>
+      <tbody><tr><td class="cell-team">1조</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr><tr><td class="cell-team">2조</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td></tr><tr><td class="cell-team">3조</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td></tr><tr><td class="cell-team">4조</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-B">B</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-C">C</td><td class="shift-휴">휴</td><td class="shift-휴">휴</td><td class="shift-A">A</td><td class="shift-A">A</td><td class="shift-A">A</td></tr>
       </tbody>
     </table>
   </div>
-
 </div>
 </body>
 </html>

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4조 3교대 6근 2휴 연간 근무표 (Static Web App)</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "맑은 고딕", sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+  }
+  .container {
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  /* Header & Controls */
+  .app-header {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .app-title-group h1 {
+    margin: 0 0 4px 0;
+    font-size: 22px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge-tag {
+    font-size: 11px;
+    background-color: #eff6ff;
+    color: #2563eb;
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid #bfdbfe;
+    font-weight: 600;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .year-stepper {
+    display: inline-flex;
+    align-items: center;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid #e2e8f0;
+  }
+  .year-stepper button {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    color: #475569;
+    transition: all 0.15s ease;
+  }
+  .year-stepper button:hover {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .year-display {
+    font-weight: 800;
+    font-size: 15px;
+    padding: 0 8px;
+    color: #0f172a;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+  }
+  .btn-success {
+    background-color: #059669;
+    color: #ffffff;
+  }
+  .btn-success:hover {
+    background-color: #047857;
+  }
+  .btn-outline {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+  }
+  .btn-outline:hover {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  .view-tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+  .view-tab {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 6px;
+    color: #64748b;
+  }
+  .view-tab.active {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .legend-badge {
+    width: 28px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-weight: bold;
+    font-size: 12px;
+  }
+
+  /* Stats Section */
+  .stats-wrapper {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    padding: 16px 20px 20px 20px;
+    overflow-x: auto;
+  }
+  .stats-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stats-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: #2563eb;
+    border-radius: 2px;
+  }
+  table.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 13px;
+  }
+  table.stats-table th, table.stats-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+  }
+  table.stats-table th {
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  table.stats-table td {
+    background-color: #ffffff;
+  }
+  table.stats-table td.team-name {
+    font-weight: bold;
+    background-color: #f8fafc;
+  }
+
+  /* Month Tabs for Single Month View */
+  .month-select-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  .month-select-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .month-select-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+  }
+
+  /* Month Grid */
+  .month-grid-wrapper {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    padding: 16px 20px 20px 20px;
+    overflow-x: auto;
+  }
+  .month-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .month-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: #2563eb;
+    border-radius: 2px;
+  }
+  table.shift-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 12px;
+    min-width: 900px;
+  }
+  table.shift-table th, table.shift-table td {
+    border: 1px solid #e2e8f0;
+    padding: 6px 2px;
+  }
+  table.shift-table td.clickable {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  table.shift-table td.clickable:hover {
+    outline: 2px solid #2563eb;
+    z-index: 2;
+  }
+  /* Header 1 (Days) */
+  table.shift-table thead tr:first-child th {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+  }
+  /* Header 2 (Weekdays) */
+  table.shift-table thead tr:nth-child(2) th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 11px;
+  }
+  table.shift-table th.col-team {
+    width: 60px;
+    background-color: #e2e8f0 !important;
+    color: #1e293b;
+    font-weight: 700;
+  }
+  table.shift-table td.cell-team {
+    background-color: #f8fafc;
+    font-weight: 700;
+    color: #334155;
+  }
+  
+  /* Weekday colors */
+  th.sat, td.sat-col {
+    color: #2563eb;
+  }
+  th.sun, td.sun-col {
+    color: #dc2626;
+  }
+
+  /* Shift Badges / Colors */
+  .shift-A {
+    background-color: #fef3c7;
+    color: #b45309;
+    font-weight: 600;
+  }
+  .shift-B {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-weight: 600;
+  }
+  .shift-C {
+    background-color: #ede9fe;
+    color: #6d28d9;
+    font-weight: 600;
+  }
+  .shift-휴 {
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    font-weight: normal;
+  }
+  .is-override {
+    position: relative;
+    font-weight: bold;
+    box-shadow: inset 0 0 0 2px #d97706;
+  }
+  .is-override::after {
+    content: "★";
+    font-size: 8px;
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    color: #d97706;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.active {
+    display: flex;
+  }
+  .modal-box {
+    background: #ffffff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 440px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+  }
+  .modal-header {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: #0f172a;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+  .shift-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .shift-opt-btn {
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .shift-opt-btn.selected {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+  }
+  .input-text {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  @media print {
+    body {
+      background-color: #fff;
+      padding: 0;
+    }
+    .app-header, .view-tabs, .controls-group, .month-select-tabs {
+      display: none !important;
+    }
+    .month-grid-wrapper, .stats-wrapper {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top Bar -->
+  <div class="app-header">
+    <div class="app-title-group">
+      <h1>
+        4조 3교대 연간 근무표
+        <span class="badge-tag">6근 2휴 · 24일 주기</span>
+      </h1>
+      <p class="subtitle">기준일: 2026-01-01 (1조 A / 2조 B / 3조 C / 4조 휴) | Static Version</p>
+    </div>
+
+    <div class="controls-group">
+      <!-- Year Stepper -->
+      <div class="year-stepper">
+        <button id="btn-prev-year">&lt;</button>
+        <span class="year-display" id="year-label">2026년</span>
+        <button id="btn-next-year">&gt;</button>
+      </div>
+
+      <!-- View Mode Tabs -->
+      <div class="view-tabs">
+        <button class="view-tab active" id="tab-year-view">전체 연간 뷰 (1~12월)</button>
+        <button class="view-tab" id="tab-month-view">월별 집중 뷰</button>
+      </div>
+
+      <!-- Export Buttons -->
+      <button class="btn btn-success" id="btn-export-csv">CSV 다운로드</button>
+      <button class="btn btn-outline" id="btn-print">프린트 / PDF</button>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><span class="legend-badge shift-A">A</span> 주간 (Day 07:00 ~ 15:00)</div>
+    <div class="legend-item"><span class="legend-badge shift-B">B</span> 야간/오후 (Swing 15:00 ~ 23:00)</div>
+    <div class="legend-item"><span class="legend-badge shift-C">C</span> 새벽/심야 (Night 23:00 ~ 07:00)</div>
+    <div class="legend-item"><span class="legend-badge shift-휴">휴</span> 휴무 (Off)</div>
+    <div class="legend-item" style="color: #d97706;"><span class="legend-badge shift-A is-override">A★</span> 예외/대체 근무 (클릭하여 수정)</div>
+  </div>
+
+  <!-- Stats Table -->
+  <div class="stats-wrapper">
+    <div class="stats-title" id="stats-title">2026년 조별 연간 근무 통계 요약</div>
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>조 구분</th>
+          <th>총 일수</th>
+          <th>주간(A) 일수</th>
+          <th>야간(B) 일수</th>
+          <th>새벽(C) 일수</th>
+          <th>휴무(휴) 일수</th>
+          <th>총 근무일수</th>
+          <th>총 근무시간(h)</th>
+        </tr>
+      </thead>
+      <tbody id="stats-tbody">
+        <!-- Rendered via JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Single Month Selection Tabs (hidden in year view) -->
+  <div class="month-select-tabs" id="month-select-tabs" style="display: none;">
+    <!-- Rendered via JS -->
+  </div>
+
+  <!-- Grids Container -->
+  <div id="grids-container">
+    <!-- Rendered via JS -->
+  </div>
+</div>
+
+<!-- Edit Override Modal -->
+<div class="modal-backdrop" id="override-modal">
+  <div class="modal-box">
+    <div class="modal-header">근무 변경 / 오버라이드 등록</div>
+    <div class="form-group">
+      <div style="font-size: 13px; color: #475569; margin-bottom: 8px;">
+        <span id="modal-date-team" style="font-weight: bold; color: #0f172a;"></span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>변경할 근무 선택</label>
+      <div class="shift-options">
+        <div class="shift-opt-btn shift-A" data-shift="A">A (주간)</div>
+        <div class="shift-opt-btn shift-B" data-shift="B">B (야간)</div>
+        <div class="shift-opt-btn shift-C" data-shift="C">C (새벽)</div>
+        <div class="shift-opt-btn shift-휴" data-shift="휴">휴 (휴무)</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="modal-reason">사유 (선택 사항)</label>
+      <input type="text" id="modal-reason" class="input-text" placeholder="예: 연차, 근무교대, 특근 등">
+    </div>
+    <div class="modal-footer">
+      <div>
+        <button class="btn btn-outline" id="modal-btn-delete" style="color: #dc2626; border-color: #fca5a5; display: none;">원복 (오버라이드 삭제)</button>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-outline" id="modal-btn-cancel">취소</button>
+        <button class="btn btn-primary" id="modal-btn-save">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Static Calculation Core
+  const ANCHOR_DATE = new Date(2026, 0, 1); // 2026-01-01
+  const CYCLE_PATTERN = [
+    'A','A','A','A','A','A','휴','휴',
+    'B','B','B','B','B','B','휴','휴',
+    'C','C','C','C','C','C','휴','휴'
+  ];
+  const TEAM_OFFSETS = { 1: 0, 2: 8, 3: 16, 4: 22 };
+  const WEEKDAYS_KR = ['월', '화', '수', '목', '금', '토', '일'];
+
+  // State
+  let currentYear = 2026;
+  let viewMode = 'year'; // 'year' or 'month'
+  let activeMonth = 1;
+
+  // LocalStorage Overrides Store
+  function getOverrides() {
+    try {
+      return JSON.parse(localStorage.getItem('shift_overrides') || '{}');
+    } catch(e) {
+      return {};
+    }
+  }
+  function setOverride(dateStr, teamId, shiftCode, reason) {
+    const map = getOverrides();
+    map[`${dateStr}_${teamId}`] = { shiftCode, reason };
+    localStorage.setItem('shift_overrides', JSON.stringify(map));
+  }
+  function removeOverride(dateStr, teamId) {
+    const map = getOverrides();
+    delete map[`${dateStr}_${teamId}`];
+    localStorage.setItem('shift_overrides', JSON.stringify(map));
+  }
+
+  function getShiftForDate(dateObj, teamId) {
+    const year = dateObj.getFullYear();
+    const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const day = String(dateObj.getDate()).padStart(2, '0');
+    const dateStr = `${year}-${month}-${day}`;
+
+    const overrides = getOverrides();
+    const key = `${dateStr}_${teamId}`;
+    if (overrides[key]) {
+      return {
+        shiftCode: overrides[key].shiftCode,
+        isOverride: true,
+        reason: overrides[key].reason,
+        dateStr
+      };
+    }
+
+    // Default Cycle
+    const diffTime = dateObj.getTime() - ANCHOR_DATE.getTime();
+    const diffDays = Math.floor(diffTime / (1000 * 3600 * 24));
+    const offset = TEAM_OFFSETS[teamId] || 0;
+    let cycleIdx = (diffDays + offset) % 24;
+    if (cycleIdx < 0) cycleIdx += 24;
+
+    return {
+      shiftCode: CYCLE_PATTERN[cycleIdx],
+      isOverride: false,
+      reason: null,
+      dateStr
+    };
+  }
+
+  // Modal State
+  let activeModalTarget = null;
+  let selectedShiftInModal = 'A';
+
+  function renderApp() {
+    document.getElementById('year-label').innerText = `${currentYear}년`;
+    document.getElementById('stats-title').innerText = `${currentYear}년 조별 연간 근무 통계 요약`;
+
+    renderStats();
+    renderMonthTabs();
+    renderGrids();
+  }
+
+  function renderStats() {
+    const tbody = document.getElementById('stats-tbody');
+    tbody.innerHTML = '';
+
+    const stats = {
+      1: { name: '1조', A: 0, B: 0, C: 0, 휴: 0 },
+      2: { name: '2조', A: 0, B: 0, C: 0, 휴: 0 },
+      3: { name: '3조', A: 0, B: 0, C: 0, 휴: 0 },
+      4: { name: '4조', A: 0, B: 0, C: 0, 휴: 0 },
+    };
+
+    const isLeap = (currentYear % 4 === 0 && currentYear % 100 !== 0) || (currentYear % 400 === 0);
+    const totalDays = isLeap ? 366 : 365;
+
+    for (let m = 0; m < 12; m++) {
+      const daysInMonth = new Date(currentYear, m + 1, 0).getDate();
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(currentYear, m, d);
+        for (let t = 1; t <= 4; t++) {
+          const shiftInfo = getShiftForDate(dt, t);
+          stats[t][shiftInfo.shiftCode] = (stats[t][shiftInfo.shiftCode] || 0) + 1;
+        }
+      }
+    }
+
+    for (let t = 1; t <= 4; t++) {
+      const s = stats[t];
+      const workDays = s.A + s.B + s.C;
+      const workHours = workDays * 8;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="team-name">${s.name}</td>
+        <td>${totalDays}일</td>
+        <td>${s.A}일</td>
+        <td>${s.B}일</td>
+        <td>${s.C}일</td>
+        <td>${s.휴}일</td>
+        <td><strong>${workDays}일</strong></td>
+        <td><strong>${workHours}h</strong></td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderMonthTabs() {
+    const tabsContainer = document.getElementById('month-select-tabs');
+    tabsContainer.style.display = viewMode === 'month' ? 'flex' : 'none';
+    tabsContainer.innerHTML = '';
+
+    for (let m = 1; m <= 12; m++) {
+      const btn = document.createElement('button');
+      btn.className = `month-select-btn ${m === activeMonth ? 'active' : ''}`;
+      btn.innerText = `${m}월`;
+      btn.onclick = () => {
+        activeMonth = m;
+        renderMonthTabs();
+        renderGrids();
+      };
+      tabsContainer.appendChild(btn);
+    }
+  }
+
+  function renderGrids() {
+    const container = document.getElementById('grids-container');
+    container.innerHTML = '';
+
+    const monthsToRender = viewMode === 'year' ? Array.from({length: 12}, (_, i) => i + 1) : [activeMonth];
+
+    monthsToRender.forEach(m => {
+      const daysInMonth = new Date(currentYear, m, 0).getDate();
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'month-grid-wrapper';
+
+      let html = `<div class="month-title">${m}월 (${daysInMonth}일)</div>`;
+      html += `<table class="shift-table"><thead><tr><th rowspan="2" class="col-team">구분</th>`;
+
+      // Header 1: Days
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(currentYear, m - 1, d);
+        const w = dt.getDay(); // 0: Sun, 6: Sat
+        const cls = w === 6 ? ' sat' : (w === 0 ? ' sun' : '');
+        html += `<th class="${cls}">${d}일</th>`;
+      }
+      html += `</tr><tr>`;
+
+      // Header 2: Weekdays
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(currentYear, m - 1, d);
+        const w = dt.getDay();
+        const wKr = WEEKDAYS_KR[w === 0 ? 6 : w - 1];
+        const cls = w === 6 ? ' sat' : (w === 0 ? ' sun' : '');
+        html += `<th class="${cls}">${wKr}</th>`;
+      }
+      html += `</tr></thead><tbody>`;
+
+      // Team rows
+      for (let t = 1; t <= 4; t++) {
+        html += `<tr><td class="cell-team">${t}조</td>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(currentYear, m - 1, d);
+          const shiftInfo = getShiftForDate(dt, t);
+          const overrideCls = shiftInfo.isOverride ? ' is-override' : '';
+          html += `<td class="shift-${shiftInfo.shiftCode}${overrideCls} clickable" data-date="${shiftInfo.dateStr}" data-team="${t}" data-team-name="${t}조" data-shift="${shiftInfo.shiftCode}" data-override="${shiftInfo.isOverride}" data-reason="${shiftInfo.reason || ''}">${shiftInfo.shiftCode}</td>`;
+        }
+        html += `</tr>`;
+      }
+
+      html += `</tbody></table>`;
+      wrapper.innerHTML = html;
+      container.appendChild(wrapper);
+    });
+
+    // Add click handlers for cells
+    document.querySelectorAll('table.shift-table td.clickable').forEach(td => {
+      td.addEventListener('click', (e) => {
+        const ds = td.getAttribute('data-date');
+        const teamId = parseInt(td.getAttribute('data-team'));
+        const teamName = td.getAttribute('data-team-name');
+        const currentShift = td.getAttribute('data-shift');
+        const isOverride = td.getAttribute('data-override') === 'true';
+        const reason = td.getAttribute('data-reason');
+
+        openModal(ds, teamId, teamName, currentShift, isOverride, reason);
+      });
+    });
+  }
+
+  // Modal logic
+  function openModal(dateStr, teamId, teamName, currentShift, isOverride, reason) {
+    activeModalTarget = { dateStr, teamId, teamName, currentShift, isOverride };
+    selectedShiftInModal = currentShift;
+
+    document.getElementById('modal-date-team').innerText = `${dateStr} (${teamName}) - 현재: ${currentShift}`;
+    document.getElementById('modal-reason').value = reason || '';
+
+    // Update options UI
+    document.querySelectorAll('.shift-opt-btn').forEach(btn => {
+      btn.classList.toggle('selected', btn.getAttribute('data-shift') === selectedShiftInModal);
+    });
+
+    document.getElementById('modal-btn-delete').style.display = isOverride ? 'inline-flex' : 'none';
+    document.getElementById('override-modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('override-modal').classList.remove('active');
+  }
+
+  // Event Listeners
+  document.getElementById('btn-prev-year').onclick = () => { currentYear--; renderApp(); };
+  document.getElementById('btn-next-year').onclick = () => { currentYear++; renderApp(); };
+
+  document.getElementById('tab-year-view').onclick = () => {
+    viewMode = 'year';
+    document.getElementById('tab-year-view').classList.add('active');
+    document.getElementById('tab-month-view').classList.remove('active');
+    renderApp();
+  };
+
+  document.getElementById('tab-month-view').onclick = () => {
+    viewMode = 'month';
+    document.getElementById('tab-month-view').classList.add('active');
+    document.getElementById('tab-year-view').classList.remove('active');
+    renderApp();
+  };
+
+  document.querySelectorAll('.shift-opt-btn').forEach(btn => {
+    btn.onclick = () => {
+      selectedShiftInModal = btn.getAttribute('data-shift');
+      document.querySelectorAll('.shift-opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    };
+  });
+
+  document.getElementById('modal-btn-cancel').onclick = closeModal;
+
+  document.getElementById('modal-btn-save').onclick = () => {
+    if (!activeModalTarget) return;
+    const reason = document.getElementById('modal-reason').value;
+    setOverride(activeModalTarget.dateStr, activeModalTarget.teamId, selectedShiftInModal, reason);
+    closeModal();
+    renderApp();
+  };
+
+  document.getElementById('modal-btn-delete').onclick = () => {
+    if (!activeModalTarget) return;
+    removeOverride(activeModalTarget.dateStr, activeModalTarget.teamId);
+    closeModal();
+    renderApp();
+  };
+
+  document.getElementById('btn-print').onclick = () => window.print();
+
+  document.getElementById('btn-export-csv').onclick = () => {
+    let csv = `\uFEFF연도,월,일,요일,1조,2조,3조,4조\n`;
+    for (let m = 0; m < 12; m++) {
+      const daysInMonth = new Date(currentYear, m + 1, 0).getDate();
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(currentYear, m, d);
+        const w = WEEKDAYS_KR[dt.getDay() === 0 ? 6 : dt.getDay() - 1];
+        const s1 = getShiftForDate(dt, 1).shiftCode;
+        const s2 = getShiftForDate(dt, 2).shiftCode;
+        const s3 = getShiftForDate(dt, 3).shiftCode;
+        const s4 = getShiftForDate(dt, 4).shiftCode;
+        csv += `${currentYear},${m+1},${d},${w},${s1},${s2},${s3},${s4}\n`;
+      }
+    }
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `shift_schedule_${currentYear}.csv`;
+    link.click();
+  };
+
+  // Init
+  renderApp();
+</script>
+</body>
+</html>
